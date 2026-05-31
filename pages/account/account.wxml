@@ -1,0 +1,110 @@
+<view class="page">
+  <view class="topbar">
+    <view>
+      <view class="eyebrow">ENTERPRISE</view>
+      <view class="title">企业账号</view>
+      <view class="subtitle">企业资料与数据空间</view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">企业资料</view>
+    <view class="field">
+      <view class="label">公司名称</view>
+      <input class="input" value="{{profile.companyName}}" data-field="companyName" bindinput="onInput" />
+    </view>
+    <view class="grid-2 account-grid">
+      <view class="field">
+        <view class="label">联系人</view>
+        <input class="input" value="{{profile.contactName}}" data-field="contactName" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label">联系电话</view>
+        <input class="input" value="{{profile.phone}}" data-field="phone" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label">岗位</view>
+        <input class="input" value="{{profile.role}}" data-field="role" bindinput="onInput" />
+      </view>
+    </view>
+    <view class="row actions">
+      <button class="btn btn-secondary" bindtap="login">微信登录</button>
+      <button class="btn" bindtap="saveProfile">保存资料</button>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">当前数据</view>
+    <view class="grid-2">
+      <view class="metric">
+        <view class="metric-label">产品库</view>
+        <view class="metric-value">{{stats.productCount}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">清单产品</view>
+        <view class="metric-value">{{stats.lineCount}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">AI API 设置</view>
+    <view class="row-between ai-switch-row">
+      <view>
+        <view class="label">启用大模型</view>
+        <view class="switch-subtitle">{{aiConfig.enabled ? '大模型报价' : '本地报价'}}</view>
+      </view>
+      <switch checked="{{aiConfig.enabled}}" bindchange="onAiEnabledChange" />
+    </view>
+    <view class="field">
+      <view class="label">API Base URL</view>
+      <input class="input" value="{{aiConfig.apiBaseUrl}}" data-field="apiBaseUrl" placeholder="https://api.example.com/v1" bindinput="onAiConfigInput" />
+    </view>
+    <view class="field api-field">
+      <view class="label">API Key</view>
+      <input class="input" password value="{{aiConfig.apiKey}}" data-field="apiKey" placeholder="sk-..." bindinput="onAiConfigInput" />
+    </view>
+    <view class="grid-2 account-grid">
+      <view class="field">
+        <view class="label">模型名称</view>
+        <input class="input" value="{{aiConfig.model}}" data-field="model" placeholder="chat-model" bindinput="onAiConfigInput" />
+      </view>
+      <view class="field">
+        <view class="label">温度</view>
+        <input class="input" type="digit" value="{{aiConfig.temperature}}" data-field="temperature" bindinput="onAiConfigInput" />
+      </view>
+    </view>
+    <button class="btn save-ai-btn" bindtap="saveAiApiConfig">保存AI设置</button>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">产品库学习</view>
+    <view class="grid-2">
+      <view class="metric">
+        <view class="metric-label">已学习产品</view>
+        <view class="metric-value">{{knowledgeStats.productCount}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">更新时间</view>
+        <view class="metric-value small-value">{{knowledgeStats.updatedAtText}}</view>
+      </view>
+    </view>
+    <button class="btn save-ai-btn" bindtap="trainProductLibrary">学习产品库</button>
+  </view>
+
+  <view class="panel roadmap">
+    <view class="section-title">权限状态</view>
+    <view class="roadmap-row">
+      <view class="roadmap-dot"></view>
+      <view>注册登录：本地体验</view>
+    </view>
+    <view class="roadmap-row">
+      <view class="roadmap-dot"></view>
+      <view>数据同步：待接入</view>
+    </view>
+    <view class="roadmap-row">
+      <view class="roadmap-dot"></view>
+      <view>AI 接口：可配置与产品库学习</view>
+    </view>
+  </view>
+</view>

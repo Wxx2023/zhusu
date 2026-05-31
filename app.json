@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/products/products",
+    "pages/quote/quote",
+    "pages/ai/ai",
+    "pages/sheet/sheet",
+    "pages/account/account"
+  ],
+  "window": {
+    "navigationBarTitleText": "注塑报价",
+    "navigationBarBackgroundColor": "#0f172a",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f6f7f9"
+  },
+  "tabBar": {
+    "color": "#6b7280",
+    "selectedColor": "#0f766e",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/products/products",
+        "text": "产品库"
+      },
+      {
+        "pagePath": "pages/quote/quote",
+        "text": "报价"
+      },
+      {
+        "pagePath": "pages/ai/ai",
+        "text": "AI报价"
+      },
+      {
+        "pagePath": "pages/sheet/sheet",
+        "text": "清单"
+      },
+      {
+        "pagePath": "pages/account/account",
+        "text": "企业"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,88 @@
+.analyze-btn {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.source-note {
+  margin-top: 9px;
+  color: #6b7280;
+  font-size: 13px;
+  text-align: center;
+}
+
+.ai-card {
+  overflow: hidden;
+}
+
+.product-main {
+  min-width: 0;
+}
+
+.product-name {
+  color: #111827;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.product-meta,
+.reason,
+.applied,
+.missing,
+.quote-foot {
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.confidence {
+  flex: 0 0 auto;
+  min-width: 58px;
+  padding: 7px 8px;
+  color: #7c2d12;
+  background: #ffedd5;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.source-badge {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.reason {
+  margin-top: 9px;
+}
+
+.applied {
+  margin-top: 5px;
+  color: #0f766e;
+  font-weight: 700;
+}
+
+.missing {
+  margin-top: 6px;
+  padding: 7px 9px;
+  color: #b91c1c;
+  background: #fee2e2;
+  border-radius: 8px;
+}
+
+.ai-metrics {
+  margin-top: 12px;
+}
+
+.quote-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.actions {
+  justify-content: flex-end;
+  margin-top: 12px;
+}

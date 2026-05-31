@@ -1,0 +1,53 @@
+.account-grid {
+  margin-top: 12px;
+}
+
+.ai-switch-row {
+  padding: 8px 0 14px;
+}
+
+.switch-subtitle {
+  margin-top: 4px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.api-field {
+  margin-top: 12px;
+}
+
+.save-ai-btn {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.small-value {
+  font-size: 13px;
+  line-height: 1.35;
+  word-break: break-all;
+}
+
+.actions {
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.roadmap {
+  color: #374151;
+}
+
+.roadmap-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 0;
+  color: #374151;
+  font-size: 14px;
+}
+
+.roadmap-dot {
+  width: 8px;
+  height: 8px;
+  background: #0f766e;
+  border-radius: 999px;
+}

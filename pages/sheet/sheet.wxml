@@ -1,0 +1,86 @@
+<view class="page">
+  <view class="topbar">
+    <view>
+      <view class="eyebrow">QUOTE SHEET</view>
+      <view class="title">报价清单</view>
+      <view class="subtitle">{{sheet.quoteNo}}</view>
+    </view>
+    <button class="btn btn-danger" bindtap="clearSheet">清空</button>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">客户信息</view>
+    <view class="grid-2">
+      <view class="field">
+        <view class="label">客户名称</view>
+        <input class="input" value="{{sheet.customerName}}" data-field="customerName" bindinput="onSheetInput" />
+      </view>
+      <view class="field">
+        <view class="label">联系人</view>
+        <input class="input" value="{{sheet.contactName}}" data-field="contactName" bindinput="onSheetInput" />
+      </view>
+      <view class="field">
+        <view class="label">联系电话</view>
+        <input class="input" value="{{sheet.phone}}" data-field="phone" bindinput="onSheetInput" />
+      </view>
+    </view>
+  </view>
+
+  <view class="panel total-panel">
+    <view class="grid-2">
+      <view class="metric">
+        <view class="metric-label">产品项</view>
+        <view class="metric-value">{{summary.lineCount}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">含税合计</view>
+        <view class="metric-value price">¥{{summary.totalTaxedText}}</view>
+      </view>
+    </view>
+    <button class="btn copy-btn" bindtap="copySummary">复制报价单</button>
+  </view>
+
+  <view wx:if="{{!lines.length}}" class="panel empty">清单为空</view>
+
+  <view wx:for="{{lines}}" wx:key="id" class="panel line-card">
+    <view class="row-between">
+      <view class="line-main">
+        <view class="line-name">{{item.name}}</view>
+        <view class="line-meta">{{item.skuText}} · {{item.quote.input.material}}</view>
+      </view>
+      <button class="btn btn-danger mini-btn" data-id="{{item.id}}" bindtap="removeLine">删除</button>
+    </view>
+
+    <view class="grid-2 line-grid">
+      <view class="metric">
+        <view class="metric-label">含税单价</view>
+        <view class="metric-value price">¥{{item.taxedText}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">数量</view>
+        <input class="qty-input" type="number" value="{{item.qty}}" data-id="{{item.id}}" bindinput="onQtyInput" />
+      </view>
+      <view class="metric">
+        <view class="metric-label">周期</view>
+        <view class="metric-value">{{item.cycleText}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">机台</view>
+        <view class="metric-value">{{item.quote.input.tonnage}}T</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">材料费</view>
+        <view class="metric-value">¥{{item.materialCostText}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">加工费</view>
+        <view class="metric-value">¥{{item.processingFeeText}}</view>
+      </view>
+    </view>
+
+    <view class="row-between subtotal">
+      <view class="muted">材料占比 {{item.materialRatioText}}</view>
+      <view>小计 <text class="price">¥{{item.subtotalText}}</text></view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,58 @@
+.total-panel {
+  border-color: #fed7aa;
+  background: #fffaf3;
+}
+
+.copy-btn {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.line-card {
+  overflow: hidden;
+}
+
+.line-main {
+  min-width: 0;
+}
+
+.line-name {
+  color: #111827;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.line-meta {
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.mini-btn {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+  line-height: 32px;
+}
+
+.line-grid {
+  margin-top: 12px;
+}
+
+.qty-input {
+  width: 100%;
+  min-height: 28px;
+  color: #111827;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.subtotal {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 14px;
+}

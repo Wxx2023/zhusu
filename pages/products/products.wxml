@@ -1,0 +1,78 @@
+<view class="page">
+  <view class="topbar product-topbar">
+    <view class="product-heading">
+      <view class="eyebrow">PRODUCT LIBRARY</view>
+      <view class="title">产品库</view>
+      <view class="subtitle">常规产品、材料、机台、出模数</view>
+    </view>
+    <view class="top-actions">
+      <button class="btn btn-secondary compact-btn" bindtap="addProduct">新增</button>
+      <button class="btn btn-muted compact-btn" bindtap="resetFilters">重置</button>
+    </view>
+  </view>
+
+  <view class="panel">
+    <input class="input" value="{{query}}" placeholder="搜索产品、型号、材料、颜色" bindinput="onQueryInput" />
+    <view class="filter-block">
+      <view class="label">材料</view>
+      <view class="chip-row">
+        <view wx:for="{{materialFilters}}" wx:key="*this" data-index="{{index}}" bindtap="chooseMaterial" class="chip {{filter.material == item ? 'chip-active' : ''}}">{{item}}</view>
+      </view>
+    </view>
+    <view class="filter-block">
+      <view class="label">机台吨位</view>
+      <view class="chip-row">
+        <view wx:for="{{tonnageFilters}}" wx:key="*this" data-index="{{index}}" bindtap="chooseTonnage" class="chip {{filter.tonnage == item ? 'chip-active' : ''}}">{{item}}</view>
+      </view>
+    </view>
+    <view class="filter-block">
+      <view class="label">出模数</view>
+      <view class="chip-row">
+        <view wx:for="{{cavityFilters}}" wx:key="value" data-index="{{index}}" bindtap="chooseCavity" class="chip {{filter.cavity == item.value ? 'chip-active' : ''}}">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!filtered.length}}" class="panel empty">没有匹配的产品</view>
+
+  <view wx:for="{{filtered}}" wx:key="id" class="panel product-card">
+    <view class="row-between">
+      <view wx:if="{{item.imageUrl}}" class="thumb">
+        <image src="{{item.imageUrl}}" mode="aspectFill"></image>
+      </view>
+      <view wx:else class="thumb thumb-empty">件</view>
+      <view class="product-main">
+        <view class="product-name">{{item.name}}</view>
+        <view class="product-meta">{{item.sku}} · {{item.category}}</view>
+      </view>
+      <view class="price">¥{{item.quotePriceText}}</view>
+    </view>
+
+    <view class="product-material">{{item.material}}</view>
+
+    <view class="grid-2 product-metrics">
+      <view class="metric">
+        <view class="metric-label">单重</view>
+        <view class="metric-value">{{item.weight}}g</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">出模</view>
+        <view class="metric-value">1出{{item.cavity}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">周期</view>
+        <view class="metric-value">{{item.cycleText}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">加工费</view>
+        <view class="metric-value">¥{{item.processFeeText}}</view>
+      </view>
+    </view>
+
+    <view class="row actions">
+      <button class="btn btn-secondary" data-id="{{item.id}}" bindtap="quickQuote">编辑报价</button>
+      <button class="btn btn-danger" data-id="{{item.id}}" bindtap="deleteProduct">删除</button>
+      <button class="btn" data-id="{{item.id}}" bindtap="addToSheet">加入清单</button>
+    </view>
+  </view>
+</view>

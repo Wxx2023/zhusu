@@ -1,0 +1,71 @@
+<view class="page">
+  <view class="topbar">
+    <view>
+      <view class="eyebrow">AI QUOTE</view>
+      <view class="title">AI 报价</view>
+      <view class="subtitle">按产品库自动匹配并报价</view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <textarea class="textarea" value="{{description}}" placeholder="例：客户要白色 PC 关闭按钮，2.2克，1出2，120吨机台，材料单价23000，数量5000个" bindinput="onInput" />
+    <button class="btn analyze-btn" loading="{{loading}}" disabled="{{loading}}" bindtap="runAiQuote">AI 自动报价</button>
+    <view class="source-note">{{quoteSource}}</view>
+  </view>
+
+  <view wx:if="{{!quotes.length}}" class="panel empty">暂无报价候选</view>
+
+  <view wx:for="{{quotes}}" wx:key="id" class="panel ai-card">
+    <view class="row-between">
+      <view class="product-main">
+        <view class="product-name">{{item.product.name}}</view>
+        <view class="product-meta">{{item.skuText}} · {{item.quoteInput.material}}</view>
+      </view>
+      <view class="confidence">
+        <view>{{item.confidence}}%</view>
+        <view class="source-badge">{{item.sourceText}}</view>
+      </view>
+    </view>
+
+    <view class="reason">{{item.reasonsText}}</view>
+    <view class="applied">{{item.appliedText}}</view>
+    <view wx:if="{{item.missingText}}" class="missing">待补：{{item.missingText}}</view>
+
+    <view class="grid-2 ai-metrics">
+      <view class="metric">
+        <view class="metric-label">含税单价</view>
+        <view class="metric-value price">{{item.priceText}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">未税单价</view>
+        <view class="metric-value">{{item.untaxedText}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">周期</view>
+        <view class="metric-value">{{item.cycleText}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">加工费</view>
+        <view class="metric-value">{{item.processingFeeText}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">材料费</view>
+        <view class="metric-value">{{item.materialCostText}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">月产能</view>
+        <view class="metric-value">{{item.capacityText}}</view>
+      </view>
+    </view>
+
+    <view class="quote-foot">
+      <view>材料占比 {{item.materialRatioText}}</view>
+      <view>数量 {{item.quantity}}</view>
+    </view>
+
+    <view class="row actions">
+      <button class="btn btn-secondary" data-id="{{item.id}}" bindtap="editQuote">人工调整</button>
+      <button class="btn" data-id="{{item.id}}" bindtap="addToSheet">加入清单</button>
+    </view>
+  </view>
+</view>

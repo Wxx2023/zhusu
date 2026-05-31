@@ -1,0 +1,151 @@
+<view class="page">
+  <view class="topbar">
+    <view>
+      <view class="eyebrow">QUOTE ENGINE</view>
+      <view class="title">快速报价</view>
+      <view class="subtitle">周期、加工费、含税价</view>
+    </view>
+    <button class="btn btn-muted" bindtap="resetForm">清空</button>
+  </view>
+
+  <view class="panel hero-result">
+    <view>
+      <view class="label">含税单价</view>
+      <view class="hero-price">¥{{result.taxedText}}</view>
+    </view>
+    <view class="hero-tags">
+      <view class="chip">周期 {{result.cycleSecondsText}}</view>
+      <view class="chip">月产能 {{result.capacityText}}</view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">基本信息</view>
+    <view class="image-row">
+      <view wx:if="{{form.imageUrl}}" class="image-preview">
+        <image src="{{form.imageUrl}}" mode="aspectFill"></image>
+      </view>
+      <view wx:else class="image-placeholder">图</view>
+      <button class="btn btn-secondary image-btn" bindtap="chooseImage">产品图片</button>
+    </view>
+    <view class="field">
+      <view class="label required">产品名称</view>
+      <input class="input" value="{{form.productName}}" data-field="productName" placeholder="例如：关闭按钮" bindinput="onInput" />
+    </view>
+    <view class="grid-2 form-grid">
+      <view class="field">
+        <view class="label required">出模数</view>
+        <picker range="{{cavityOptions}}" value="{{cavityIndex}}" bindchange="onCavityChange">
+          <view class="select">{{currentCavityText}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <view class="label required">机台吨位</view>
+        <picker range="{{tonnageOptions}}" value="{{tonnageIndex}}" bindchange="onTonnageChange">
+          <view class="select">{{currentTonnageText}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <view class="label required">产品材料</view>
+        <input class="input" value="{{form.material}}" data-field="material" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label required">材料型号</view>
+        <input class="input" value="{{form.materialModel}}" data-field="materialModel" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label required">产品净重 g</view>
+        <input class="input" type="digit" value="{{form.weight}}" data-field="weight" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label">胶口总重 g</view>
+        <input class="input" type="digit" value="{{form.gateWeight}}" data-field="gateWeight" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label required">材料含税单价 元/吨</view>
+        <input class="input" type="digit" value="{{form.materialPriceTax}}" data-field="materialPriceTax" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label">特殊工艺加秒</view>
+        <input class="input" type="digit" value="{{form.cycleAdjustment}}" data-field="cycleAdjustment" bindinput="onInput" />
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">费用参数</view>
+    <view class="grid-2 form-grid">
+      <view class="field">
+        <view class="label">二次加工</view>
+        <input class="input" type="digit" value="{{form.secondaryFee}}" data-field="secondaryFee" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label">包装费用</view>
+        <input class="input" type="digit" value="{{form.packagingFee}}" data-field="packagingFee" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label">运费费用</view>
+        <input class="input" type="digit" value="{{form.freightFee}}" data-field="freightFee" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label">检查费用</view>
+        <input class="input" type="digit" value="{{form.inspectionFee}}" data-field="inspectionFee" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label">管销费用</view>
+        <input class="input" type="digit" value="{{form.adminFee}}" data-field="adminFee" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label">公缴费用</view>
+        <input class="input" type="digit" value="{{form.publicFee}}" data-field="publicFee" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label">利润率</view>
+        <input class="input" type="digit" value="{{form.profitRate}}" data-field="profitRate" bindinput="onInput" />
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">核算结果</view>
+    <view class="result-note">{{result.cycleStatus}}</view>
+    <view class="grid-2 result-grid">
+      <view class="metric">
+        <view class="metric-label">投料重量</view>
+        <view class="metric-value">{{result.feedWeightText}}g</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">损耗重量</view>
+        <view class="metric-value">{{result.lossWeightText}}g</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">材料未税</view>
+        <view class="metric-value">¥{{result.materialCostText}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">加工费用</view>
+        <view class="metric-value">¥{{result.processingFeeText}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">利润</view>
+        <view class="metric-value">¥{{result.profitText}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">材料占比</view>
+        <view class="metric-value">{{result.materialRatioText}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">未税单价</view>
+        <view class="metric-value">¥{{result.untaxedText}}</view>
+      </view>
+      <view class="metric">
+        <view class="metric-label">13%税额</view>
+        <view class="metric-value">¥{{result.vatText}}</view>
+      </view>
+    </view>
+    <view class="row save-row">
+      <button class="btn btn-secondary grow-btn" bindtap="saveToLibrary">保存产品库</button>
+      <button class="btn grow-btn" bindtap="saveToSheet">加入报价清单</button>
+    </view>
+  </view>
+</view>
